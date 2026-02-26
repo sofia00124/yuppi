@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat con jacopo puzza ascelle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Poppins', sans-serif; margin: 0; padding: 0; display: flex; flex-direction: column; height: 100vh; background: #fff59d; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'><defs><circle id='f' cx='50' cy='50' r='8' fill='%23ffb6c1' opacity='0.8'/></defs><use href='%23f' x='0' y='0'/><use href='%23f' x='30' y='20'/><use href='%23f' x='-30' y='40'/><use href='%23f' x='15' y='-30'/><circle cx='50' cy='50' r='3' fill='%23ff80ab'/></svg>"); background-repeat: repeat; background-size: 120px; position: relative; }
+    #rainbowFlag { position: fixed; top: 10px; right: 10px; font-size: 100px; z-index: 0; pointer-events: none; }
+    #chatContainer { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; position: relative; z-index: 1; }
+    .message { max-width: 65%; padding: 0.75rem 1rem; border-radius: 12px; word-wrap: break-word; }
+    .user { align-self: flex-end; background: #ffd6e7; color: #000; }
+    .bot { align-self: flex-start; background: #d6f0ff; color: #000; }
+    #inputContainer { display: flex; padding: 1rem; background: rgba(255, 243, 176, 0.7); border-top: 2px solid #fff3b0; position: relative; z-index: 1; }
+    #inputContainer input { flex: 1; padding: 0.75rem; font-size: 1rem; border: 1px solid #e0d068; border-radius: 6px; font-family: 'Poppins', sans-serif; }
+    #inputContainer button { padding: 0.75rem 1.5rem; margin-left: 0.5rem; font-size: 1rem; border-radius: 6px; border: none; background: #ffc0cb; cursor: pointer; font-family: 'Poppins', sans-serif; }
+  </style>
+</head>
+<body>
+  <div id="rainbowFlag">🏳️‍🌈</div>
+  <div id="chatContainer"></div>
+  <div id="inputContainer">
+    <input type="text" id="userInput" placeholder="Scrivi un messaggio..." />
+    <button id="sendBtn">Invia</button>
+  </div>
+
+  <script>
+    const chatContainer = document.getElementById('chatContainer');
+    const userInput = document.getElementById('userInput');
+    const sendBtn = document.getElementById('sendBtn');
+
+    function appendMessage(text, className) {
+      const div = document.createElement('div');
+      div.className = 'message ' + className;
+      div.textContent = text;
+      chatContainer.appendChild(div);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function botReply(userMessage) {
+      const lowerMsg = userMessage.toLowerCase();
+      let response = '';
+      
+      // Check for keywords and respond accordingly
+      if (lowerMsg.includes('jacopo come é')) {
+        response = 'jacopo puzza ascelle: jacopo é omosessuale ovviamente 🏳️‍🌈';
+      } else if (lowerMsg.includes('hai capito il piano')) {
+        response = 'jacopo puzza ascelle: certo picchiamo sofia 😈';
+      } else if (lowerMsg.includes('ciao') || lowerMsg.includes('salve') || lowerMsg.includes('hey')) {
+        response = 'jacopo puzza ascelle: Ciao! 👋 Come stai?';
+      } else if (lowerMsg.includes('come stai') || lowerMsg.includes('va bene')) {
+        response = 'jacopo puzza ascelle: Bene, grazie! 😊 E tu?';
+      } else if (lowerMsg.includes('aiuto') || lowerMsg.includes('help')) {
+        response = 'jacopo puzza ascelle: Certo! Come posso aiutarti? 🤝';
+      } else if (lowerMsg.includes('grazie')) {
+        response = 'jacopo puzza ascelle: Prego! 😄🌸';
+      } else if (lowerMsg.includes('amore') || lowerMsg.includes('ti amo')) {
+        response = 'jacopo puzza ascelle: Che dolce! 💕✨';
+      } else if (lowerMsg.includes('cosa')) {
+        response = 'jacopo puzza ascelle: Buona domanda! 🤔💭';
+      } else if (lowerMsg.includes('quando') || lowerMsg.includes('dove')) {
+        response = 'jacopo puzza ascelle: Interessante! 🗺️⏰';
+      } else if (lowerMsg.includes('perché')) {
+        response = 'jacopo puzza ascelle: Ottima domanda! 🧠✨';
+      } else if (lowerMsg.includes('bello') || lowerMsg.includes('carino')) {
+        response = 'jacopo puzza ascelle: Grazie! Tu sei bellissima! 🌟💖';
+      } else if (lowerMsg.includes('?')) {
+        response = 'jacopo puzza ascelle: Hai fatto una domanda interessante! 🤷‍♀️🌸';
+      } else {
+        response = 'jacopo puzza ascelle: Capito! 👂✨';
+      }
+      
+      appendMessage(response, 'bot');
+    }
+
+    function sendMessage() {
+      const msg = userInput.value.trim();
+      if (!msg) return;
+      appendMessage('Tu: ' + msg, 'user');
+      userInput.value = '';
+      setTimeout(() => botReply(msg), 300);
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
